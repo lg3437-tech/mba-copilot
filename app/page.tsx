@@ -16,6 +16,7 @@ import {
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useDropzone, type DropEvent } from 'react-dropzone';
 import ReactMarkdown from 'react-markdown';
+import CopyButton from './components/CopyButton';
 import DocumentTree from './components/DocumentTree';
 import PasswordGate from './components/PasswordGate';
 import SetupDiagnostics from './components/SetupDiagnostics';
@@ -960,6 +961,7 @@ export default function Home() {
                       >
                         <ReactMarkdown>{msg.content}</ReactMarkdown>
                       </div>
+                      {msg.role === 'assistant' && <CopyButton text={msg.content} />}
                       {msg.sources && msg.sources.length > 0 && (
                         <div className="mt-4 pt-4 border-t border-slate-200">
                           <button
